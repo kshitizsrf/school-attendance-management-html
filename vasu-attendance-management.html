@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SchoolTrack - Attendance Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white/10 backdrop-blur-md border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                        <span class="text-2xl">📚</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-white">SchoolTrack</h1>
+                </div>
+                <button id="backBtn" class="hidden bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg transition-colors">
+                    ← Back to Login
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Selection Screen -->
+    <div id="loginSelection" class="container mx-auto px-4 py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl font-bold text-white mb-4">Welcome to SchoolTrack</h2>
+            <p class="text-xl text-white/80">Multi-School Attendance Management System</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <!-- Admin Login Card -->
+            <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-8 card-shadow hover:transform hover:scale-105 transition-all cursor-pointer" onclick="showLogin('admin')">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl">👨‍💼</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Admin Login</h3>
+                    <p class="text-gray-600 mb-6">Manage schools, teachers, and system settings</p>
+                    <div class="bg-red-50 rounded-lg p-4">
+                        <p class="text-sm text-red-700 font-medium">Full System Access</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teacher Login Card -->
+            <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-8 card-shadow hover:transform hover:scale-105 transition-all cursor-pointer" onclick="showLogin('teacher')">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl">👩‍🏫</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Teacher Login</h3>
+                    <p class="text-gray-600 mb-6">Mark attendance and manage your classes</p>
+                    <div class="bg-blue-50 rounded-lg p-4">
+                        <p class="text-sm text-blue-700 font-medium">Class Management</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parent Login Card -->
+            <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-8 card-shadow hover:transform hover:scale-105 transition-all cursor-pointer" onclick="showLogin('parent')">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-4xl">👨‍👩‍👧‍👦</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Parent Login</h3>
+                    <p class="text-gray-600 mb-6">Monitor your child's attendance</p>
+                    <div class="bg-green-50 rounded-lg p-4">
+                        <p class="text-sm text-green-700 font-medium">Child Monitoring</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Forms -->
+    <div id="loginForms" class="hidden container mx-auto px-4 py-12">
+        <div class="max-w-md mx-auto">
+            <!-- Admin Login Form -->
+            <div id="adminLogin" class="hidden bg-white/95 backdrop-blur-sm rounded-2xl p-8 card-shadow">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-3xl">👨‍💼</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800">Admin Login</h3>
+                </div>
+                <form onsubmit="login(event, 'admin')">
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">Admin ID</label>
+                        <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent" placeholder="Enter admin ID" required>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">Password</label>
+                        <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-3 rounded-lg transition-colors">
+                        Login as Admin
+                    </button>
+                </form>
+            </div>
+
+            <!-- Teacher Login Form -->
+            <div id="teacherLogin" class="hidden bg-white/95 backdrop-blur-sm rounded-2xl p-8 card-shadow">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-3xl">👩‍🏫</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800">Teacher Login</h3>
+                </div>
+                <form onsubmit="login(event, 'teacher')">
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">School</label>
+                        <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                            <option value="">Select School</option>
+                            <option value="greenwood">Greenwood Elementary</option>
+                            <option value="riverside">Riverside High School</option>
+                            <option value="oakmont">Oakmont Middle School</option>
+                        </select>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">Teacher ID</label>
+                        <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter teacher ID" required>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">Password</label>
+                        <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition-colors">
+                        Login as Teacher
+                    </button>
+                </form>
+            </div>
+
+            <!-- Parent Login Form -->
+            <div id="parentLogin" class="hidden bg-white/95 backdrop-blur-sm rounded-2xl p-8 card-shadow">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-3xl">👨‍👩‍👧‍👦</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800">Parent Login</h3>
+                </div>
+                <form onsubmit="login(event, 'parent')">
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">School</label>
+                        <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+                            <option value="">Select School</option>
+                            <option value="greenwood">Greenwood Elementary</option>
+                            <option value="riverside">Riverside High School</option>
+                            <option value="oakmont">Oakmont Middle School</option>
+                        </select>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">Parent ID</label>
+                        <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Enter parent ID" required>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">Password</label>
+                        <input type="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-3 rounded-lg transition-colors">
+                        Login as Parent
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screens -->
+    <div id="dashboards" class="hidden">
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="hidden container mx-auto px-4 py-8">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-white mb-2">Admin Dashboard</h2>
+                <p class="text-white/80">System Overview & Management</p>
+            </div>
+
+            <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white/95 rounded-xl p-6 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Total Schools</p>
+                            <p class="text-3xl font-bold text-gray-800">3</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">🏫</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/95 rounded-xl p-6 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Total Teachers</p>
+                            <p class="text-3xl font-bold text-gray-800">45</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">👩‍🏫</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/95 rounded-xl p-6 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Total Students</p>
+                            <p class="text-3xl font-bold text-gray-800">1,247</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">👨‍🎓</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/95 rounded-xl p-6 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Today's Attendance</p>
+                            <p class="text-3xl font-bold text-gray-800">94%</p>
+                        </div>
+                        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">📊</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white/95 rounded-xl p-6 card-shadow">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">School Management</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-xl">🏫</span>
+                                <div>
+                                    <p class="font-medium">Greenwood Elementary</p>
+                                    <p class="text-sm text-gray-600">425 students</p>
+                                </div>
+                            </div>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm transition-colors">Manage</button>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-xl">🏫</span>
+                                <div>
+                                    <p class="font-medium">Riverside High School</p>
+                                    <p class="text-sm text-gray-600">612 students</p>
+                                </div>
+                            </div>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm transition-colors">Manage</button>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-xl">🏫</span>
+                                <div>
+                                    <p class="font-medium">Oakmont Middle School</p>
+                                    <p class="text-sm text-gray-600">210 students</p>
+                                </div>
+                            </div>
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm transition-colors">Manage</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/95 rounded-xl p-6 card-shadow">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Recent Activity</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                            <span class="text-green-600">✅</span>
+                            <div>
+                                <p class="text-sm font-medium">Attendance marked for Grade 5A</p>
+                                <p class="text-xs text-gray-600">2 minutes ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg">
+                            <span class="text-blue-600">👤</span>
+                            <div>
+                                <p class="text-sm font-medium">New teacher registered</p>
+                                <p class="text-xs text-gray-600">15 minutes ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-orange-50 rounded-lg">
+                            <span class="text-orange-600">⚠</span>
+                            <div>
+                                <p class="text-sm font-medium">Low attendance alert - Grade 8B</p>
+                                <p class="text-xs text-gray-600">1 hour ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teacher Dashboard -->
+        <div id="teacherDashboard" class="hidden container mx-auto px-4 py-8">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-white mb-2">Teacher Dashboard</h2>
+                <p class="text-white/80">Welcome back, Ms. Johnson</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white/95 rounded-xl p-6 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">My Classes</p>
+                            <p class="text-3xl font-bold text-gray-800">4</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">📚</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/95 rounded-xl p-6 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Total Students</p>
+                            <p class="text-3xl font-bold text-gray-800">128</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">👨‍🎓</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/95 rounded-xl p-6 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Today's Attendance</p>
+                            <p class="text-3xl font-bold text-gray-800">96%</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">📊</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white/95 rounded-xl p-6 card-shadow">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">My Classes</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <p class="font-medium">Grade 5A - Mathematics</p>
+                                <p class="text-sm text-gray-600">32 students • Room 201</p>
+                            </div>
+                            <button onclick="markAttendance('5A')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded transition-colors">Mark Attendance</button>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <p class="font-medium">Grade 5B - Mathematics</p>
+                                <p class="text-sm text-gray-600">30 students • Room 202</p>
+                            </div>
+                            <button onclick="markAttendance('5B')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded transition-colors">Mark Attendance</button>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <p class="font-medium">Grade 6A - Mathematics</p>
+                                <p class="text-sm text-gray-600">33 students • Room 301</p>
+                            </div>
+                            <button onclick="markAttendance('6A')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded transition-colors">Mark Attendance</button>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div>
+                                <p class="font-medium">Grade 6B - Mathematics</p>
+                                <p class="text-sm text-gray-600">33 students • Room 302</p>
+                            </div>
+                            <button onclick="markAttendance('6B')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded transition-colors">Mark Attendance</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/95 rounded-xl p-6 card-shadow">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Quick Actions</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-lg transition-colors text-center">
+                            <span class="block text-2xl mb-2">📋</span>
+                            <span class="text-sm">View Reports</span>
+                        </button>
+                        <button class="bg-purple-600 hover:bg-purple-700 text-white p-4 rounded-lg transition-colors text-center">
+                            <span class="block text-2xl mb-2">📊</span>
+                            <span class="text-sm">Analytics</span>
+                        </button>
+                        <button class="bg-orange-600 hover:bg-orange-700 text-white p-4 rounded-lg transition-colors text-center">
+                            <span class="block text-2xl mb-2">⚠</span>
+                            <span class="text-sm">Alerts</span>
+                        </button>
+                        <button class="bg-teal-600 hover:bg-teal-700 text-white p-4 rounded-lg transition-colors text-center">
+                            <span class="block text-2xl mb-2">👥</span>
+                            <span class="text-sm">Students</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parent Dashboard -->
+        <div id="parentDashboard" class="hidden container mx-auto px-4 py-8">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-white mb-2">Parent Dashboard</h2>
+                <p class="text-white/80">Welcome back, Mr. Smith</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white/95 rounded-xl p-6 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Children</p>
+                            <p class="text-3xl font-bold text-gray-800">2</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">👧👦</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/95 rounded-xl p-6 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">This Week</p>
+                            <p class="text-3xl font-bold text-gray-800">98%</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">✅</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white/95 rounded-xl p-6 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">This Month</p>
+                            <p class="text-3xl font-bold text-gray-800">96%</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">📊</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <div class="bg-white/95 rounded-xl p-6 card-shadow">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">My Children</h3>
+                    <div class="space-y-4">
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                        <span class="text-xl">👧</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Emma Smith</p>
+                                        <p class="text-sm text-gray-600">Grade 5A • Greenwood Elementary</p>
+                                    </div>
+                                </div>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Present Today</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 text-center">
+                                <div>
+                                    <p class="text-2xl font-bold text-green-600">98%</p>
+                                    <p class="text-xs text-gray-600">This Week</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-blue-600">96%</p>
+                                    <p class="text-xs text-gray-600">This Month</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-purple-600">94%</p>
+                                    <p class="text-xs text-gray-600">This Year</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                                        <span class="text-xl">👦</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">James Smith</p>
+                                        <p class="text-sm text-gray-600">Grade 8B • Oakmont Middle School</p>
+                                    </div>
+                                </div>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">Present Today</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 text-center">
+                                <div>
+                                    <p class="text-2xl font-bold text-green-600">100%</p>
+                                    <p class="text-xs text-gray-600">This Week</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-blue-600">97%</p>
+                                    <p class="text-xs text-gray-600">This Month</p>
+                                </div>
+                                <div>
+                                    <p class="text-2xl font-bold text-purple-600">95%</p>
+                                    <p class="text-xs text-gray-600">This Year</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/95 rounded-xl p-6 card-shadow">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Recent Activity</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                            <span class="text-green-600">✅</span>
+                            <div>
+                                <p class="text-sm font-medium">Emma marked present</p>
+                                <p class="text-xs text-gray-600">Today 8:15 AM</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                            <span class="text-green-600">✅</span>
+                            <div>
+                                <p class="text-sm font-medium">James marked present</p>
+                                <p class="text-xs text-gray-600">Today 8:20 AM</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg">
+                            <span class="text-blue-600">📧</span>
+                            <div>
+                                <p class="text-sm font-medium">Weekly attendance report sent</p>
+                                <p class="text-xs text-gray-600">Yesterday 6:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                            <span class="text-green-600">✅</span>
+                            <div>
+                                <p class="text-sm font-medium">Emma marked present</p>
+                                <p class="text-xs text-gray-600">Yesterday 8:10 AM</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6">
+                        <h4 class="font-medium text-gray-800 mb-3">Quick Actions</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button class="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-lg transition-colors text-center text-sm">
+                                📊 View Reports
+                            </button>
+                            <button class="bg-green-600 hover:bg-green-700 text-white p-3 rounded-lg transition-colors text-center text-sm">
+                                📧 Contact Teacher
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attendance Marking Modal -->
+    <div id="attendanceModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-gray-800">Mark Attendance - <span id="className"></span></h3>
+                <button onclick="closeAttendanceModal()" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
+            </div>
+            
+            <div class="mb-6">
+                <div class="flex items-center justify-between bg-gray-50 p-4 rounded-lg">
+                    <div>
+                        <p class="font-medium">Today's Date</p>
+                        <p class="text-sm text-gray-600" id="currentDate"></p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-medium">Total Students</p>
+                        <p class="text-2xl font-bold text-blue-600" id="totalStudents">32</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-3 mb-6" id="studentList">
+                <!-- Students will be populated here -->
+            </div>
+
+            <div class="flex items-center justify-between pt-4 border-t">
+                <div class="text-sm text-gray-600">
+                    Present: <span id="presentCount" class="font-medium text-green-600">0</span> | 
+                    Absent: <span id="absentCount" class="font-medium text-red-600">0</span>
+                </div>
+                <div class="space-x-3">
+                    <button onclick="closeAttendanceModal()" class="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors">Cancel</button>
+                    <button onclick="saveAttendance()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg transition-colors">Save Attendance</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUserType = '';
+        let attendanceData = {};
+
+        function showLogin(userType) {
+            document.getElementById('loginSelection').classList.add('hidden');
+            document.getElementById('loginForms').classList.remove('hidden');
+            document.getElementById('backBtn').classList.remove('hidden');
+            
+            // Hide all login forms
+            document.getElementById('adminLogin').classList.add('hidden');
+            document.getElementById('teacherLogin').classList.add('hidden');
+            document.getElementById('parentLogin').classList.add('hidden');
+            
+            // Show selected login form
+            document.getElementById(userType + 'Login').classList.remove('hidden');
+            currentUserType = userType;
+        }
+
+        function login(event, userType) {
+            event.preventDefault();
+            
+            // Hide login forms and show dashboard
+            document.getElementById('loginForms').classList.add('hidden');
+            document.getElementById('dashboards').classList.remove('hidden');
+            
+            // Hide all dashboards
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.getElementById('teacherDashboard').classList.add('hidden');
+            document.getElementById('parentDashboard').classList.add('hidden');
+            
+            // Show selected dashboard
+            document.getElementById(userType + 'Dashboard').classList.remove('hidden');
+        }
+
+        function markAttendance(className) {
+            document.getElementById('attendanceModal').classList.remove('hidden');
+            document.getElementById('className').textContent = className;
+            document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // Generate sample student list
+            const students = generateStudentList(className);
+            const studentListEl = document.getElementById('studentList');
+            studentListEl.innerHTML = '';
+            
+            students.forEach((student, index) => {
+                const studentEl = document.createElement('div');
+                studentEl.className = 'flex items-center justify-between p-3 bg-gray-50 rounded-lg';
+                studentEl.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                            <span class="text-sm font-medium">${student.name.split(' ').map(n => n[0]).join('')}</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">${student.name}</p>
+                            <p class="text-sm text-gray-600">ID: ${student.id}</p>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="markStudent('${student.id}', 'present')" 
+                                class="student-btn-${student.id} bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded text-sm transition-colors">
+                            Present
+                        </button>
+                        <button onclick="markStudent('${student.id}', 'absent')" 
+                                class="student-btn-${student.id} bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm transition-colors">
+                            Absent
+                        </button>
+                    </div>
+                `;
+                studentListEl.appendChild(studentEl);
+            });
+            
+            attendanceData = {};
+            updateAttendanceCounts();
+        }
+
+        function generateStudentList(className) {
+            const names = [
+                'Alice Johnson', 'Bob Smith', 'Charlie Brown', 'Diana Prince', 'Ethan Hunt',
+                'Fiona Green', 'George Wilson', 'Hannah Davis', 'Ian Thompson', 'Julia Roberts',
+                'Kevin Lee', 'Laura Martinez', 'Michael Chen', 'Nina Patel', 'Oliver Stone',
+                'Priya Singh', 'Quinn Taylor', 'Rachel Adams', 'Sam Wilson', 'Tina Turner',
+                'Uma Thurman', 'Victor Hugo', 'Wendy Williams', 'Xavier Woods', 'Yara Shahidi',
+                'Zoe Saldana', 'Aaron Paul', 'Bella Swan', 'Carlos Santana', 'Demi Moore',
+                'Emma Watson', 'Felix Jones'
+            ];
+            
+            return names.slice(0, 32).map((name, index) => ({
+                id: `STU${String(index + 1).padStart(3, '0')}`,
+                name: name
+            }));
+        }
+
+        function markStudent(studentId, status) {
+            attendanceData[studentId] = status;
+            
+            // Update button styles
+            const buttons = document.querySelectorAll(`.student-btn-${studentId}`);
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-green-700', 'bg-red-700');
+                if (btn.textContent.toLowerCase() === status) {
+                    btn.classList.add(status === 'present' ? 'bg-green-700' : 'bg-red-700');
+                }
+            });
+            
+            updateAttendanceCounts();
+        }
+
+        function updateAttendanceCounts() {
+            const present = Object.values(attendanceData).filter(status => status === 'present').length;
+            const absent = Object.values(attendanceData).filter(status => status === 'absent').length;
+            
+            document.getElementById('presentCount').textContent = present;
+            document.getElementById('absentCount').textContent = absent;
+        }
+
+        function saveAttendance() {
+            const className = document.getElementById('className').textContent;
+            alert(`Attendance saved successfully for ${className}!\n\nPresent: ${document.getElementById('presentCount').textContent}\nAbsent: ${document.getElementById('absentCount').textContent}`);
+            closeAttendanceModal();
+        }
+
+        function closeAttendanceModal() {
+            document.getElementById('attendanceModal').classList.add('hidden');
+        }
+
+        document.getElementById('backBtn').addEventListener('click', function() {
+            // Hide all screens
+            document.getElementById('loginForms').classList.add('hidden');
+            document.getElementById('dashboards').classList.add('hidden');
+            
+            // Show login selection
+            document.getElementById('loginSelection').classList.remove('hidden');
+            document.getElementById('backBtn').classList.add('hidden');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'970a1888b52c54de',t:'MTc1NTQ0MzQwMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
